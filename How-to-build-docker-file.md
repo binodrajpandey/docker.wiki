@@ -22,3 +22,27 @@
 ->Sets working directory for CMD, RUN and ENTRYPOINT commands
 13. `ONBUILD`
 
+#### Example
+```FROM openjdk:11
+MAINTAINER Binod
+RUN apt-get update && \
+    apt-get install -y \
+        python3 \
+        python3-pip \
+        python3-setuptools \
+        groff \
+        less \
+    && pip3 install --upgrade pip \
+    && apt-get clean
+
+RUN pip3 --no-cache-dir install --upgrade awscli
+RUN apt-get update && \
+    apt-get install -y wget && \
+    rm -rf /var/lib/apt/lists/*
+
+WORKDIR /bin
+RUN wget "http://stedolan.github.io/jq/download/linux64/jq" && chmod 755 jq
+COPY shell.sh shell.sh
+COPY hello-world-0.0.1-SNAPSHOT.jar hello-world-0.0.1-SNAPSHOT.jar
+CMD sh shell.sh data-processor-batch files/example.json
+```
