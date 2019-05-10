@@ -23,7 +23,8 @@
 13. `ONBUILD`
 
 #### Example
-```FROM openjdk:11
+```
+FROM openjdk:11
 MAINTAINER Binod
 RUN apt-get update && \
     apt-get install -y \
