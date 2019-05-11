@@ -118,6 +118,7 @@ no such service: web
 13. Leave the swarm
 
 `docker@manager:~$ docker swarm leave -f`
+
 14. stop machines and remove it. It should be done from the main terminal.
 ```
 $ docker-machine stop worker1
