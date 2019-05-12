@@ -9,27 +9,67 @@ NETWORK ID          NAME                DRIVER              SCOPE
 ```
 2. Inspect bridge network
 ```
+$ docker run -itd --name alpine1 alpine
+$ docker run -itd --name alpine2 alpine
 $docker network inspect 84c4c043daa1
 "Containers": {
-            "8afd44d04e23f7a77f1e55c56feabf9dbbab1eb11624efa53cfd9bde1d3225b6": {
-                "Name": "cassandra",
-                "EndpointID": "0dce6d05db2e97a0a509b89034d7ff4d770fe7e73a66f6daa387f2872225d554",
-                "MacAddress": "02:42:ac:11:00:03",
-                "IPv4Address": "172.17.0.3/16",
+             "71d0cb05a697e35e887b44e968bf140d90b196ccd7b9124f17d7e2182164c394": {
+                "Name": "alpine1",
+                "EndpointID": "5a49654d593143cdb96784eefd67a532a88863a67cab1f60ea6e733632d1a85f",
+                "MacAddress": "02:42:ac:11:00:04",
+                "IPv4Address": "172.17.0.4/16",
                 "IPv6Address": ""
             },
-            "d698142e63d8a24f6e467089c6b1de2e25455a9ddeec22a5d453f5097e1be215": {
-                "Name": "mysqlbatch",
-                "EndpointID": "c4a8df0f62e9251aee82dee064fd6d2e2c4372e7f02d0c1dc736223f48a38623",
-                "MacAddress": "02:42:ac:11:00:02",
-                "IPv4Address": "172.17.0.2/16",
+            "8ee3af174f6cff9eb348546e70ad51834c400821611ce64fd923882fdf07f3aa": {
+                "Name": "alpine2",
+                "EndpointID": "208f7a780444198e07639389758fbf4c1cb6e4e54fb90def2c4d2f812cd18b3c",
+                "MacAddress": "02:42:ac:11:00:05",
+                "IPv4Address": "172.17.0.5/16",
                 "IPv6Address": ""
             }
         }
 ```
-Where 84c4c043daa1 is the Network ID of bridge network.Here we can see, cassandra and mysqlbatch containers are running with bridge network.
+Where 84c4c043daa1 is the Network ID of bridge network.Here we can see, alpine1 and alpine2 containers are running with bridge network.
 
-3. Go to the machine running cassandra and ping the machine running mysqlbatch both by ip address and container name.
+3. Go to the machine running alpine1 and ping the machine running alpine2 both by ip address and container name.
+```
+$ docker attach alpine1
+
+# ping 172.17.0.5
+PING 172.17.0.5 (172.17.0.5): 56 data bytes
+64 bytes from 172.17.0.5: seq=0 ttl=64 time=0.323 ms
+64 bytes from 172.17.0.5: seq=1 ttl=64 time=0.102 ms
+64 bytes from 172.17.0.5: seq=2 ttl=64 time=0.191 ms
+
+# ping alpine2
+ping: bad address 'alpine2'
+```
+Not able to ping by container name.
+
+4. Create custom bridge network
+```
+$ docker network create --driver=bridge javahome`
+$ docker network ls
+NETWORK ID          NAME                DRIVER              SCOPE
+84c4c043daa1        bridge              bridge              local
+4507c36acd3a        host                host                local
+c935f957dc6c        javahome            bridge              local
+3102d9ce5906        none                null                local
+```
+Now we have one more network in our network list.
+
+5. Now run alpine1 and alpine2 with javahome network.
+```
+$ docker run -itd --name alpine1 --network=javahome alpine
+$ docker run -itd --name alpine2 --network=javahome alpine
+```
+6. now ping each other by containers name
+```
+$ docker attach alpine1
+/ # ping alpine2
+PING alpine2 (172.18.0.3): 56 data bytes
+64 bytes from 172.18.0.3: seq=0 ttl=64 time=0.187 ms
+64 bytes from 172.18.0.3: seq=1 ttl=64 time=0.157 ms
 ```
 
 
