@@ -1,4 +1,4 @@
-## Create machines
+## Basic Commands
 1. Create a manager machine and 2 worker machines.
 ```
 $docker-machine create --driver virtualbox manager
