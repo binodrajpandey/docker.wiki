@@ -1,3 +1,4 @@
+1. Create manager and worker nodes and login to them using [docker-machine](https://github.com/binodrajpandey/docker/wiki/docker-machine)
 3. Initialize the docker swarm 
 
 `docker@manager:~$ docker swarm init --advertise-addr 192.168.99.103`
