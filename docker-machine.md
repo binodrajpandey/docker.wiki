@@ -33,3 +33,12 @@ $docker-machine ssh worker1
 In another new terminal for worker2
 $docker-machine ssh worker2
 ```
+3. Stop machines and remove it.
+```
+$ docker-machine stop worker1
+$ docker-machine stop worker2
+$ docker-machine stop manager
+$ docker-machine rm worker1
+$ docker-machine rm worker2
+$ docker-machine rm manager
+```
