@@ -82,17 +82,21 @@ jf3yeamuh9xx9d4kiur27cmzj *   manager             Ready               Active    
 cexb6lwfsg3jvc8y5csincaf9     worker1             Ready               Drain                                   18.09.6
 0uwd3ncw4dfw88g954su6pes5     worker2             Ready               Active                                  18.09.6
 ```
-11. remove docker service
+11. Deploy multiple services
+```
+docker stack deploy -c gram-agent.yml gram-agent
+```
+12. remove docker service
 ```
 docker@manager:~$ docker service rm web
 docker@manager:~$ docker service ps web
 no such service: web
 ```
-12. Leave the swarm
+13. Leave the swarm
 
 `docker@manager:~$ docker swarm leave -f`
 
-13. stop machines and remove it. It should be done from the main terminal.
+14. stop machines and remove it. It should be done from the main terminal.
 ```
 $ docker-machine stop worker1
 $ docker-machine stop worker2
