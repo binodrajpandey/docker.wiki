@@ -42,3 +42,7 @@ $ docker-machine rm worker1
 $ docker-machine rm worker2
 $ docker-machine rm manager
 ```
+4. Start machine
+```
+docker-machine start node-1
+```
